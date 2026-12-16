@@ -1,0 +1,18 @@
+{
+  "name": "quietcatch-ios",
+  "version": "1.3.1",
+  "private": true,
+  "description": "QuietCatch: Fishing Catch Log — iOS (Capacitor) port of com.mergifystudios.quietcatch.",
+  "scripts": {
+    "sync": "npx cap sync ios",
+    "open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.6.11",
+    "@capacitor/ios": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
