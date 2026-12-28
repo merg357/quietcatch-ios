@@ -3,10 +3,10 @@
 Copy mirrors the Google Play listing record for the same app (source:
 `/home/hatch/workspace/google-play-apps/fishing-log/release/listing/listing.md`),
 with store wording adapted for the App Store and the feature lists matched
-to the shipped v1.3.1 core. Pricing parity verified 2026-12-16 from the
-filed core + BUILD-RECORD: FREE (25 catches, personal-best board, basic
-stats) + $0.99 `pro_unlock` IAP (unlimited catches, photo journal, full
-stats, CSV export, backup & restore).
+to the shipped v1.3.1 core. Pricing updated 2026-12-28 per Jim's 2026-12-27
+ruling: **$1.99 PAID-UPFRONT, NO IAP** — the binary is the UNLOCKED build
+(every feature included, no paywall, no `pro_unlock` product). This
+supersedes the earlier FREE + $0.99 `pro_unlock` model.
 
 ## Identity
 - **Name:** `QuietCatch: Private Fish Log` (28 — exact Play title parity)
@@ -14,11 +14,11 @@ stats, CSV export, backup & restore).
 - **Bundle ID:** com.mergifystudios.quietcatch
 - **SKU:** quietcatch-ios
 - **Categories:** Sports (primary) — Play: Sports
-- **Price:** Free app + one $0.99 non-consumable IAP `pro_unlock` (StoreKit product `quietcatch_pro_unlock`, submitted with the version; paywall screenshot in the review pack). No subscriptions.
+- **Price:** $1.99 paid-upfront. No IAP, no subscriptions — every feature is included in the purchase price.
 - **Age rating:** expected 4+ (questionnaire at submission; no objectionable content). Play target audience was 18+ (a personal fishing logbook; not designed for children) — declare consistently at submission.
 
 ## Promotional text (170 chars)
-A fishing log that can't leak your spots: no account, no feed, no spot-sharing, no internet permission at all. Pro is $0.99 once — never a subscription.
+A fishing log that can't leak your spots: no account, no feed, no spot-sharing, no internet permission at all. Everything included — never a subscription.
 
 ## Description
 Your spots stay yours.
@@ -39,11 +39,10 @@ Species (you name it — the app never guesses or "identifies" fish), length, we
 PERSONAL BESTS
 A per-species personal-best board — by weight, then length — plus your heaviest and longest fish overall. Land a new best and the app celebrates it.
 
-FREE vs PRO — HONEST AND SIMPLE
-Free, forever: up to 25 catches, the personal-best board, and basic stats.
-Pro — $0.99, ONE time (not a subscription): unlimited catches, the photo journal, full stats (by month, spot, and lure, release rate, averages), CSV export, and backup & restore.
+EVERYTHING IS INCLUDED
+One price, paid up front — no in-app purchases, nothing held back: unlimited catches, the photo journal, full stats (by month, spot, and lure, release rate, averages), CSV export, and backup & restore.
 
-Your log is never held hostage: free catches stay readable and editable whether you upgrade or not, and a backup file is a plain file you own.
+Your log is never held hostage: a backup file is a plain file you own.
 
 Built by an angler-friendly indie studio that thinks a logbook should be a logbook.
 
@@ -73,7 +72,7 @@ Everything else: no other data types are collected.
 - **Sign-in required:** No.
 - **Notes:** see the app's BUILD-RECORD-IOS.md for the bridge surface and
   the iOS cuts applied to the core (promo-code entry removed on iOS per
-  the fleet ruling; the log itself is never paywalled beyond the honest
-  25-catch free tier described above; Pro is the $0.99 non-consumable
-  `pro_unlock`). Location is tap-initiated only from the catch form's
-  "Use my location" button; the app works fully with it denied.
+  the fleet ruling; the submitted build is the paid-upfront edition —
+  every feature is included and nothing is paywalled). Location is
+  tap-initiated only from the catch form's "Use my location" button;
+  the app works fully with it denied.

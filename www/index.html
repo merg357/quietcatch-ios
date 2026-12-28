@@ -101,7 +101,7 @@ ol.howto{padding-left:22px} ol.howto li{margin:7px 0}
 <header id="appbar">
   <div class="mark">Q</div>
   <div><div class="t">QuietCatch</div><div class="s">Your private fishing log</div></div>
-  <button id="prochip" data-act="goto-pro">PRO · $0.99</button>
+  <button id="prochip" data-act="goto-pro">FULL EDITION</button>
 </header>
 
 <main>
@@ -132,14 +132,9 @@ ol.howto{padding-left:22px} ol.howto li{margin:7px 0}
   <div class="card" id="home-pb"></div>
 
   <div class="card">
-    <h3 style="font-family:Sora">Free vs Pro — the honest rundown</h3>
-    <div class="grid2" style="margin-top:10px">
-      <div class="stat"><b>Free</b><div class="tiny muted" style="letter-spacing:.05em">FREE, FOREVER</div>
-        <p class="small" style="margin:8px 0 0">Up to 25 catches<br>Personal-best board<br>Basic stats<br>Spot names + coordinates<br>Kept / released tracking</p></div>
-      <div class="stat" style="outline:1px solid var(--accent)"><b>Pro</b><div class="tiny" style="letter-spacing:.05em; color:var(--accent)">$0.99 · ONE TIME</div>
-        <p class="small" style="margin:8px 0 0">Unlimited catches<br>Photo journal<br>Full stats — month, spot, lure<br>CSV export<br>Backup &amp; restore</p></div>
-    </div>
-    <p class="small muted" style="margin-bottom:0">One payment. No subscription, no account, no ads — ever.</p>
+    <h3 style="font-family:Sora">Everything is included — the honest rundown</h3>
+    <p class="small" style="margin:8px 0 0">Unlimited catches<br>Personal-best board<br>Full stats — month, spot, lure<br>Photo journal<br>Spot names + coordinates<br>Kept / released tracking<br>CSV export<br>Backup &amp; restore</p>
+    <p class="small muted" style="margin-bottom:0">Paid up front. No in-app purchases, no subscription, no account, no ads — ever.</p>
   </div>
 
   <div class="card">
@@ -150,7 +145,7 @@ ol.howto{padding-left:22px} ol.howto li{margin:7px 0}
       <li><b>Add size and lure.</b> Length, weight, and what it bit. Units are yours to pick, per catch.</li>
       <li><b>Keep the spot private.</b> Give it a name only you understand. Tap <i>Use my location</i> if you want the coordinates pinned — they stay on this phone.</li>
       <li><b>Watch your bests.</b> The Best tab keeps a personal-best board per species, by weight, then length.</li>
-      <li><b>Back it up (Pro).</b> Export a backup file you own, or a CSV for a spreadsheet. Restore brings everything back — photos included.</li>
+      <li><b>Back it up.</b> Export a backup file you own, or a CSV for a spreadsheet. Restore brings everything back — photos included.</li>
     </ol>
   </div>
 </section>
@@ -200,7 +195,7 @@ ol.howto{padding-left:22px} ol.howto li{margin:7px 0}
       <button class="btn ghost" data-act="backup">Back up</button>
       <button class="btn ghost" data-act="restore-pick">Restore</button>
     </div>
-    <div id="data-lock" class="locknote" style="margin-top:10px; display:none">Export, backup and restore are Pro features — <b>$0.99, once</b>. Your log itself is never locked: every catch stays readable and editable either way.</div>
+    <div id="data-lock" class="locknote" style="margin-top:10px; display:none">Export, backup and restore are included — every catch stays readable and editable, always.</div>
     <button class="btn ghost block" data-act="erase-all" style="margin-top:12px; color:var(--bad)">Erase everything</button>
   </div>
   <div class="card">
@@ -261,8 +256,8 @@ ol.howto{padding-left:22px} ol.howto li{margin:7px 0}
   <div class="scrim" data-act="sheet-close"></div>
   <div class="panel">
     <button class="backbtn" data-act="back">‹ <span id="pro-backlabel">Home</span></button>
-    <h3 style="font-family:Sora">QuietCatch Pro</h3>
-    <p class="small">Unlimited catches, the photo journal, full stats, CSV export, and backup &amp; restore — <b>one payment of <span id="pro-price">$0.99</span></b>. No subscription. No account. Your spots stay yours at every tier.</p>
+    <h3 style="font-family:Sora">QuietCatch — Full Edition</h3>
+    <p class="small">Unlimited catches, the photo journal, full stats, CSV export, and backup &amp; restore — <b>everything is included</b> in this paid-upfront edition. No in-app purchases, nothing held back. No subscription. No account. Your spots stay yours.</p>
     <div id="pro-sheet-body"></div>
     <button class="btn ghost block" data-act="sheet-close" style="margin-top:8px">Not now</button>
   </div>
@@ -307,10 +302,9 @@ ol.howto{padding-left:22px} ol.howto li{margin:7px 0}
            lure, spot, lat, lng, kept, notes, photo}
    Canonical storage: lenCm (cm) and wtG (grams) are computed at save
    from the entered value+unit and are the ONLY numbers PB math reads.
-   Pro mirror: localStorage 'quietcatch_pro' === '1' (set by billing).
-   isPro() = purchase only on this build: the code-entry system does
-   not ship here, so no other entitlement writer exists, and a backup's
-   entitlement field is ignored on restore (see doRestore). */
+   Edition: FULL EDITION (2026-12-28) — $1.99 paid-upfront; everything is
+   included, isPro pinned true, no purchase/restore flow ships on iOS.
+   A backup's entitlement field is ignored on restore (see doRestore). */
 var LS='quietcatch_v1', LSP='quietcatch_pro', FREE_CAP=25;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -320,7 +314,7 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function purchaseOwned(){try{return localStorage.getItem(LSP)==='1'}catch(e){return false}}
 function setPro(v){try{localStorage.setItem(LSP,v?'1':'0')}catch(e){}}
 
-function isPro(){return purchaseOwned()}function uid(){return 'c'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function isPro(){return true}function uid(){return 'c'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
 
 /* ---------- units ---------- */
 function lenToCm(v,u){if(v==null||isNaN(v))return null;return u==='cm'?v:v*2.54}
@@ -424,7 +418,7 @@ function renderHome(){
 /* ---------- catches list ---------- */
 function renderCatches(){
   var list=S.catches.slice().sort(function(a,b){return b.ts-a.ts});
-  $('catch-count').textContent=S.catches.length+(isPro()?' catches':' of '+FREE_CAP+' free catches');
+  $('catch-count').textContent=S.catches.length+' catches — no limit, everything is included';
   var pb=pbMap(), box=$('catch-list');
   if(!list.length){box.innerHTML='<p class="small muted" style="padding:14px 2px">No catches yet. Tap + and log the first one — species, size, and the spot only you know.</p>';return}
   box.innerHTML=list.map(function(c){
@@ -476,11 +470,6 @@ function renderBest(){
     return '<div class="kv"><span><b>'+esc(c.species)+'</b><br><span class="tiny muted">'+esc(fmtDate(c.ts))+(c.spot?' · '+esc(c.spot):'')+'</span></span><b>'+esc(sizeLine(c))+'</b></div>'}).join('')
     : '<p class="small muted">No catches yet — your first fish tops its species board automatically.</p>';
   var deep=$('deep-stats');
-  if(!isPro()){
-    deep.innerHTML='<h3 style="font-family:Sora">Full stats</h3><div class="locknote">Catches by month, by spot and by lure, release rate and averages are Pro — <b>$0.99, once</b>. The board above is always free.</div>'
-      +'<button class="btn block" data-act="goto-pro" style="margin-top:10px">See Pro</button>';
-    return;
-  }
   function table(title,rows){return '<h4 style="font-family:Sora; margin:14px 0 4px">'+title+'</h4><table>'+rows+'</table>'}
   function tally(keyFn,labelFn){var m={};S.catches.forEach(function(c){var k=keyFn(c);if(k==null)return;if(!m[k])m[k]={n:0,label:labelFn(c)};m[k].n++});
     return Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).map(function(k){return '<tr><td>'+esc(m[k].label)+'</td><td class="num">'+m[k].n+'</td></tr>'}).join('')}
@@ -499,32 +488,17 @@ function renderBest(){
 }
 
 /* ---------- more / pro ---------- */
-function paintProChip(){var chip=$('prochip');if(purchaseOwned()){chip.textContent='PRO · OWNED';chip.classList.add('owned')}else{chip.textContent='PRO · $0.99';chip.classList.remove('owned')}}
+function paintProChip(){var chip=$('prochip');chip.textContent='FULL EDITION';chip.classList.add('owned')}
 function renderMore(){
   paintProChip();
-  var b=window.__billing||{};
   var card=$('pro-card');
-  if(purchaseOwned()){
-    card.innerHTML='<h3 style="font-family:Sora">QuietCatch Pro</h3><p class="small" style="margin-bottom:0">Pro is on — unlimited catches, photos, full stats, export and backup. Thank you. One payment, yours for good.</p>';
-  } else {
-    var price=b.price||'$0.99';
-    var note= b.status==='unavailable'
-      ? '<p class="small muted">The App Store isn\'t reachable on this device, so checkout is unavailable here. Nothing is locked away from you in the meantime — the free log keeps working.</p>'
-      : '<p class="small muted">One payment of '+esc(price)+'. No subscription, no account.</p>';
-    card.innerHTML='<h3 style="font-family:Sora">QuietCatch Pro — '+esc(price)+', once</h3>'
-      +'<p class="small">Unlimited catches · photo journal · full stats · CSV export · backup &amp; restore.</p>'+note
-      +'<div class="row wrap"><button class="btn" data-act="buy">Unlock Pro</button>'
-      +'<button class="btn ghost" data-act="restore-purchase">Restore purchase</button></div>'
-  }
+  card.innerHTML='<h3 style="font-family:Sora">QuietCatch — Full Edition</h3><p class="small" style="margin-bottom:0">Everything is included — unlimited catches, photos, full stats, export and backup. No in-app purchases, nothing held back.</p>';
   $('set-theme').value=S.theme; $('set-lenunit').value=S.lenUnit; $('set-wtunit').value=S.wtUnit; $('set-openon').value=S.openOn;
-  $('data-lock').style.display=isPro()?'none':'block';
+  $('data-lock').style.display='none';
 }
 function renderProSheet(){
-  var b=window.__billing||{}, body=$('pro-sheet-body');
-  $('pro-price').textContent=b.price||'$0.99';
-  if(isPro()){body.innerHTML='<p class="small">Pro is already on. Enjoy the whole log.</p>';return}
-  if(b.status==='unavailable'){body.innerHTML='<p class="small muted">The App Store isn\'t reachable on this device, so checkout is unavailable here.</p>';return}
-  body.innerHTML='<div class="row wrap"><button class="btn" data-act="buy">Unlock Pro</button><button class="btn ghost" data-act="restore-purchase">Restore purchase</button></div>';
+  var body=$('pro-sheet-body');
+  body.innerHTML='<p class="small">Everything is included in this paid-upfront edition — unlimited catches, the photo journal, full stats, CSV export, and backup &amp; restore. No in-app purchases, nothing held back.</p>';
 }
 
 /* ---------- sheets ---------- */
@@ -554,10 +528,6 @@ function paintPhotoZone(){
   if(formPhoto){
     z.innerHTML='<div class="row"><img class="photoprev" id="cf-photoprev" alt=""><button class="btn ghost" data-act="photo-remove">Remove photo</button></div>';
     try{var d=AndroidBridge.photoData(formPhoto);if(d)$('cf-photoprev').src=d}catch(e){}
-    return;
-  }
-  if(!isPro()){
-    z.innerHTML='<div class="locknote">Photos are Pro — <b>$0.99, once</b>. Your catch still logs completely without one.</div>';
     return;
   }
   z.innerHTML='<button class="btn ghost" data-act="photo-pick">Add a photo</button> <span class="tiny muted">From your photo library — it is copied into the app and stays on this phone.</span>';
@@ -641,7 +611,6 @@ function saveCatch(){
     var i=S.catches.findIndex(function(x){return x.id===editingId});
     if(i>=0){var old=S.catches[i];if(old.photo&&old.photo!==f.photo){try{AndroidBridge.deletePhoto(old.photo)}catch(e){}}f.id=editingId;S.catches[i]=f}
   } else {
-    if(!isPro()&&S.catches.length>=FREE_CAP){closeSheets();openSheet('sheet-pro');renderProSheet();toast('Free log is full at '+FREE_CAP+' catches — Pro is $0.99, once.');return}
     f.id=uid(); S.catches.push(f);
   }
   formPhotoIsNew=false;
@@ -675,7 +644,6 @@ window.__onLocation=function(r){
 /* ---------- export / backup / restore ---------- */
 function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function doExportCsv(){
-  if(!isPro()){openSheet('sheet-pro');renderProSheet();return}
   var head='Date,Species,Length,Length unit,Weight,Weight unit,Lure/Bait,Spot,Latitude,Longitude,Outcome,Notes';
   var lines=S.catches.slice().sort(function(a,b){return a.ts-b.ts}).map(function(c){
     return [new Date(c.ts).toISOString(),c.species,c.lenVal==null?'':c.lenVal,c.lenVal==null?'':c.lenUnit,
@@ -686,7 +654,6 @@ function doExportCsv(){
   toast('CSV ready to save');
 }
 function doBackup(){
-  if(!isPro()){openSheet('sheet-pro');renderProSheet();return}
   var photos={};try{photos=JSON.parse(AndroidBridge.allPhotos()||'{}')}catch(e){}
   var payload={app:'quietcatch',version:1,exportedAt:new Date().toISOString(),
     settings:{theme:S.theme,openOn:S.openOn,lenUnit:S.lenUnit,wtUnit:S.wtUnit},
@@ -743,10 +710,9 @@ function doRestore(text){
 }
 window.__doRestore=doRestore;
 
-/* ---------- billing glue ---------- */
-window.__billing=null;
-window.__onBilling=function(json){try{window.__billing=JSON.parse(json);if(window.__billing.owned)setPro(true);paintProChip();if(view==='more')renderMore()}catch(e){}};
-window.__onNativeResume=function(){try{BillingBridge.refresh()}catch(e){}};
+/* ---------- billing glue (stubbed: paid-upfront edition, no billing) ---------- */
+window.__onBilling=function(){};
+window.__onNativeResume=function(){};
 window.__setInsets=function(t,b){try{var r=document.documentElement.style;r.setProperty('--sat',(t|0)+'px');r.setProperty('--sab',(b|0)+'px')}catch(e){}};
 
 /* ---------- theme ---------- */
@@ -765,7 +731,7 @@ document.addEventListener('click',function(e){
   var act=t.getAttribute('data-act');
   if(act==='goto-pro'){renderProSheet();openSheet('sheet-pro')}
   else if(act==='back')doBack();
-  else if(act==='new-catch'){if(!isPro()&&S.catches.length>=FREE_CAP){renderProSheet();openSheet('sheet-pro');toast('Free log is full at '+FREE_CAP+' catches — Pro is $0.99, once.')}else openCatchForm(null)}
+  else if(act==='new-catch'){openCatchForm(null)}
   else if(act==='edit-catch'){var c=S.catches.find(function(x){return x.id===detailId});if(c)openCatchForm(c)}
   else if(act==='delete-catch'){confirmSheet('Delete this catch?','This removes the entry and its photo from this phone. There is no undo.',function(){
     var c=S.catches.find(function(x){return x.id===detailId});
@@ -780,11 +746,9 @@ document.addEventListener('click',function(e){
   else if(act==='clear-location'){formLat=null;formLng=null;paintCoords();$('cf-locstat').textContent=''}
   else if(act==='photo-pick'){$('photo-file').click()}
   else if(act==='photo-remove'){if(formPhoto){if(formPhotoIsNew){try{AndroidBridge.deletePhoto(formPhoto)}catch(e){}}formPhoto=null;formPhotoIsNew=false;paintPhotoZone()}}
-  else if(act==='buy'){try{BillingBridge.buy()}catch(e){toast('Checkout isn\'t available here')}}
-  else if(act==='restore-purchase'){try{BillingBridge.restore()}catch(e){}toast('Checking with the App Store…')}
   else if(act==='export-csv')doExportCsv();
   else if(act==='backup')doBackup();
-  else if(act==='restore-pick'){if(!isPro()){renderProSheet();openSheet('sheet-pro')}else $('restore-file').click()}
+  else if(act==='restore-pick'){$('restore-file').click()}
   else if(act==='erase-all'){confirmSheet('Erase everything?','Every catch and photo on this phone is deleted. Export a backup first if you want to keep them.',function(){
     try{var all=JSON.parse(AndroidBridge.allPhotos()||'{}');Object.keys(all).forEach(function(id){AndroidBridge.deletePhoto(id)})}catch(e){}
     S.catches=[];save();go('home');toast('Everything erased')})}
@@ -824,7 +788,6 @@ $('restore-file').addEventListener('change',function(){
 
 /* ---------- boot ---------- */
 applyTheme(); paintProChip();
-try{var bs=BillingBridge.getState();if(bs)window.__onBilling(bs)}catch(e){}
 go(S.openOn==='catches'?'catches':'home');
 </script>
 </body>
